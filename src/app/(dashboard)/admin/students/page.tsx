@@ -20,15 +20,27 @@ interface Student {
   _count: { memorizations: number };
 }
 
+interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+interface TeacherItem {
+  id: number;
+  fullName: string;
+}
+
 export default function AdminStudentsPage() {
   const [students, setStudents] = useState<Student[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-  const [meta, setMeta] = useState<any>({});
+  const [meta, setMeta] = useState<PaginationMeta>({ page: 1, limit: 10, total: 0, totalPages: 0 });
   const [showAddForm, setShowAddForm] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [teachers, setTeachers] = useState<any[]>([]);
+  const [teachers, setTeachers] = useState<TeacherItem[]>([]);
 
   const fetchStudents = useCallback(async (searchQuery = "", pageNum = 1) => {
     setIsLoading(true);
@@ -39,7 +51,7 @@ export default function AdminStudentsPage() {
         setStudents(data.data);
         setMeta(data.meta);
       }
-    } catch (e) {
+    } catch {
       toast.error("Gagal mengambil data santri.");
     } finally {
       setIsLoading(false);
@@ -51,12 +63,14 @@ export default function AdminStudentsPage() {
       const res = await fetch("/api/admin/teachers?limit=100");
       const data = await res.json();
       if (data.success) setTeachers(data.data);
-    } catch (e) { /* silent */ }
+    } catch { /* silent */ }
   };
 
   useEffect(() => {
-    fetchStudents();
-    fetchTeachers();
+    Promise.resolve().then(() => {
+      fetchStudents();
+      fetchTeachers();
+    });
   }, [fetchStudents]);
 
   const handleSearch = debounce((value: string) => {
@@ -84,7 +98,7 @@ export default function AdminStudentsPage() {
       } else {
         toast.error(data.message || "Gagal menambahkan santri.");
       }
-    } catch (e) {
+    } catch {
       toast.error("Terjadi kesalahan server.");
     } finally {
       setIsSubmitting(false);
