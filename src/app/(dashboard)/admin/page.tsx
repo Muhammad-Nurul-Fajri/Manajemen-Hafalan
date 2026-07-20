@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuthStore } from "@/store/auth-store";
-import { Users, GraduationCap, BookOpen, Clock, Activity, ArrowUpRight } from "lucide-react";
+import { Users, GraduationCap, BookOpen, Clock, Activity, ArrowUpRight, FileText } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function AdminDashboard() {
