@@ -104,9 +104,9 @@ export function generatePaginationRange(currentPage: number, totalPages: number)
   return rangeWithDots
 }
 
-export function debounce<T extends (...args: unknown[]) => unknown>(fn: T, ms: number): T {
+export function debounce<T extends (...args: any[]) => any>(fn: T, ms: number): T {
   let timer: NodeJS.Timeout
-  return ((...args: unknown[]) => {
+  return ((...args: any[]) => {
     clearTimeout(timer)
     timer = setTimeout(() => fn(...args), ms)
   }) as T
