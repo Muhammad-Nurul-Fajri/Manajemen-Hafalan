@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
     const ustadzRole = await prisma.role.findFirst({ where: { name: "USTADZ" } });
     if (!ustadzRole) return errorResponse("Role USTADZ not found", 500);
 
-    const result = await prisma.$transaction(async (tx) => {
+    const result = await prisma.$transaction(async (tx: any) => {
       const newUser = await tx.user.create({
         data: {
           email,

@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
     const existingNis = await prisma.student.findUnique({ where: { nis } });
     if (existingNis) return errorResponse("NIS sudah terdaftar", 409);
 
-    const result = await prisma.$transaction(async (tx) => {
+    const result = await prisma.$transaction(async (tx: any) => {
       const student = await tx.student.create({
         data: {
           nis,

@@ -28,7 +28,7 @@ export async function PUT(request: NextRequest) {
       return errorResponse("Email is already taken by another user", 400);
     }
 
-    const updatedData = await prisma.$transaction(async (tx) => {
+    const updatedData = await prisma.$transaction(async (tx: any) => {
       // 1. Update basic User data
       const user = await tx.user.update({
         where: { id: authUser.id },
