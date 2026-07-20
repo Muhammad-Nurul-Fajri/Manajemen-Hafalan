@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Users, Plus, Search, Loader2, X } from "lucide-react";
+import { Users, Plus, Search, Loader2, X, Edit, Trash } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { EmptyState } from "@/components/shared/empty-state";
 import { CardSkeleton } from "@/components/shared/loading-skeleton";
@@ -62,25 +62,33 @@ export default function AdminTeachersPage() {
     fetchTeachers(value, 1);
   }, 400);
 
+// Additional state for edit mode
+  const [editTeacher, setEditTeacher] = useState<Teacher | null>(null);
+
+  // Updated handleAddTeacher to support edit (PUT) and create (POST)
   const handleAddTeacher = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     const formData = new FormData(e.currentTarget);
     const payload = Object.fromEntries(formData.entries());
-
+    // If editing, include id
+    if (editTeacher) {
+      payload["id"] = editTeacher.id;
+    }
     try {
-      const res = await fetch("/api/admin/teachers", {
-        method: "POST",
+      const res = await fetch(editTeacher ? "/api/admin/teachers" : "/api/admin/teachers", {
+        method: editTeacher ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (data.success) {
-        toast.success("Ustadz berhasil ditambahkan!");
+        toast.success(editTeacher ? "Ustadz berhasil diperbarui!" : "Ustadz berhasil ditambahkan!");
         setShowAddForm(false);
+        setEditTeacher(null);
         fetchTeachers(search, page);
       } else {
-        toast.error(data.message || "Gagal menambahkan ustadz.");
+        toast.error(data.message || (editTeacher ? "Gagal memperbarui ustadz." : "Gagal menambahkan ustadz."));
       }
     } catch {
       toast.error("Terjadi kesalahan server.");
@@ -88,6 +96,35 @@ export default function AdminTeachersPage() {
       setIsSubmitting(false);
     }
   };
+
+  // Delete handler
+  const handleDeleteTeacher = async (id: number) => {
+    if (!confirm("Apakah Anda yakin ingin menghapus ustadz ini?")) return;
+    try {
+      const res = await fetch(`/api/admin/teachers?id=${id}`, { method: "DELETE" });
+      const data = await res.json();
+      if (data.success) {
+        toast.success("Ustadz berhasil dihapus!");
+        fetchTeachers(search, page);
+      } else {
+        toast.error(data.message || "Gagal menghapus ustadz.");
+      }
+    } catch {
+      toast.error("Terjadi kesalahan server.");
+    }
+  };
+
+  // Edit action trigger
+  const startEditTeacher = (teacher: Teacher) => {
+    setEditTeacher(teacher);
+    setShowAddForm(true);
+    // Populate form fields after modal opens using useEffect in the form component
+  };
+
+  // Inside table header add Actions column
+  // Replace header row (line 143-148) with extended version
+  // ... (We'll modify below)
+
 
   return (
     <div className="space-y-6">
