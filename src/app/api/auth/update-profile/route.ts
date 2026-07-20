@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAuthenticatedUser, unauthorizedResponse, successResponse, errorResponse } from "@/lib/auth-middleware";
+import { Prisma } from "@prisma/client";
 
 export async function PUT(request: NextRequest) {
   try {
@@ -28,7 +29,7 @@ export async function PUT(request: NextRequest) {
       return errorResponse("Email is already taken by another user", 400);
     }
 
-    const updatedData = await prisma.$transaction(async (tx: any) => {
+    const updatedData = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       // 1. Update basic User data
       const user = await tx.user.update({
         where: { id: authUser.id },

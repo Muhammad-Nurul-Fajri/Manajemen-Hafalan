@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion } from "framer-motion";
 import { Eye, EyeOff, Lock, Mail, Loader2, BookOpen } from "lucide-react";
-import { useAuthStore } from "@/store/auth-store";
+import { useAuthStore, AuthState } from "@/store/auth-store";
 import toast from "react-hot-toast";
 
 const loginSchema = z.object({
@@ -21,7 +21,7 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const setAuth = useAuthStore((state: any) => state.setAuth);
+  const setAuth = useAuthStore((state: AuthState) => state.setAuth);
   
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);

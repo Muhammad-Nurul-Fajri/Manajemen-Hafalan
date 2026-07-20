@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { checkRole, errorResponse, successResponse } from "@/lib/auth-middleware";
 import * as bcrypt from "bcryptjs";
+import { Prisma } from "@prisma/client";
 
 export async function GET(request: NextRequest) {
   try {
@@ -68,7 +69,7 @@ export async function POST(request: NextRequest) {
     const existingNis = await prisma.student.findUnique({ where: { nis } });
     if (existingNis) return errorResponse("NIS sudah terdaftar", 409);
 
-    const result = await prisma.$transaction(async (tx: any) => {
+    const result = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       const student = await tx.student.create({
         data: {
           nis,

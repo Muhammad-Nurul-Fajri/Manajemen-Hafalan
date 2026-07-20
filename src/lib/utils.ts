@@ -104,8 +104,10 @@ export function generatePaginationRange(currentPage: number, totalPages: number)
   return rangeWithDots
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function debounce<T extends (...args: any[]) => any>(fn: T, ms: number): T {
   let timer: NodeJS.Timeout
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return ((...args: any[]) => {
     clearTimeout(timer)
     timer = setTimeout(() => fn(...args), ms)
