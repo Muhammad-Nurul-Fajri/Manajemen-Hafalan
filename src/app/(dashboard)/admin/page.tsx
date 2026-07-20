@@ -1,12 +1,11 @@
 "use client";
 
 import { useAuthStore, AuthState } from "@/store/auth-store";
-import { Users, GraduationCap, BookOpen, Clock, Activity, ArrowUpRight, FileText } from "lucide-react";
+import { Users, GraduationCap, BookOpen, Clock, Activity, FileText } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { CardSkeleton } from "@/components/shared/loading-skeleton";
-import Link from "next/link";
 import { formatDate } from "@/lib/utils";
 
 interface DashboardStats {
