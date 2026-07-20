@@ -84,7 +84,7 @@ export default async function ChildProgressPage() {
                         {m.notes && (
                           <div className="mt-4 p-3 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800">
                             <p className="text-sm text-zinc-600 dark:text-zinc-400 italic">
-                              "{m.notes}"
+                              &quot;{m.notes}&quot;
                             </p>
                           </div>
                         )}

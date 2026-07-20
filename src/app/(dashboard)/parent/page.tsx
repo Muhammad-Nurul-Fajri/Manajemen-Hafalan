@@ -36,7 +36,7 @@ export default async function ParentDashboard() {
           Dashboard Orang Tua
         </h2>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-          Assalamu'alaikum, Bapak/Ibu {parent.fatherName}. Pantau perkembangan hafalan ananda di sini.
+          Assalamu&apos;alaikum, Bapak/Ibu {parent.fatherName}. Pantau perkembangan hafalan ananda di sini.
         </p>
       </div>
 
@@ -91,7 +91,7 @@ export default async function ParentDashboard() {
                               </span>
                             )}
                           </div>
-                          {m.notes && <p className="text-xs text-zinc-500 italic mt-2">Catatan Ustadz: "{m.notes}"</p>}
+                          {m.notes && <p className="text-xs text-zinc-500 italic mt-2">Catatan Ustadz: &quot;{m.notes}&quot;</p>}
                         </div>
                       </div>
                     ))}

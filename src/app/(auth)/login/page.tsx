@@ -21,7 +21,7 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const setAuth = useAuthStore((state) => state.setAuth);
+  const setAuth = useAuthStore((state: any) => state.setAuth);
   
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -177,7 +177,7 @@ export default function LoginPage() {
               SIMHAQ
             </h1>
             <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1 text-center font-inter">
-              Sistem Monitoring Hafalan Al-Qur'an <br/> Pondok Pesantren Subulussalam
+              Sistem Monitoring Hafalan Al-Qur&apos;an <br/> Pondok Pesantren Subulussalam
             </p>
           </div>
 

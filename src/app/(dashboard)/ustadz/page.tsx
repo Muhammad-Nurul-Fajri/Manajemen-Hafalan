@@ -88,7 +88,7 @@ export default async function UstadzDashboard() {
                     <p className="text-sm text-zinc-600 dark:text-zinc-400 font-medium mt-0.5">
                       <span className="text-emerald-600 dark:text-emerald-400">{m.type}</span> • {m.details[0]?.surah} (Ayat {m.details[0]?.startVerse}-{m.details[0]?.endVerse})
                     </p>
-                    {m.notes && <p className="text-xs text-zinc-500 italic mt-1">"{m.notes}"</p>}
+                    {m.notes && <p className="text-xs text-zinc-500 italic mt-1">&quot;{m.notes}&quot;</p>}
                   </div>
                   <div className="ml-auto text-right">
                     <span className={`text-xs font-semibold px-3 py-1 rounded-full ${m.status === 'PASSED' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-400'}`}>
