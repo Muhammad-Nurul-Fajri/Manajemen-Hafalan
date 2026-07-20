@@ -1,13 +1,15 @@
 "use client";
 
 import { useAuthStore } from "@/store/auth-store";
-import { LogOut, Settings, User as UserIcon } from "lucide-react";
+import { useUIStore } from "@/store/ui-store";
+import { LogOut, Menu, User as UserIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
 export function Topbar() {
   const user = useAuthStore((state: any) => state.user);
   const clearAuth = useAuthStore((state: any) => state.clearAuth);
+  const toggleSidebar = useUIStore((state) => state.toggleSidebar);
   const router = useRouter();
 
   const handleLogout = async () => {
@@ -23,6 +25,15 @@ export function Topbar() {
 
   return (
     <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8">
+      <button 
+        type="button" 
+        className="-m-2.5 p-2.5 text-zinc-700 dark:text-zinc-300 lg:hidden" 
+        onClick={toggleSidebar}
+      >
+        <span className="sr-only">Buka sidebar</span>
+        <Menu className="h-6 w-6" aria-hidden="true" />
+      </button>
+
       <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
         <div className="flex flex-1"></div>
         <div className="flex items-center gap-x-4 lg:gap-x-6">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useAuthStore } from "@/store/auth-store";
+import { useUIStore } from "@/store/ui-store";
 import { 
   BookOpen, 
   LayoutDashboard, 
@@ -9,11 +10,43 @@ import {
   FileText, 
   Bell, 
   Settings,
-  BookMarked
+  BookMarked,
+  X
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { useEffect } from "react";
+
+export function MobileSidebar() {
+  const isSidebarOpen = useUIStore((state) => state.isSidebarOpen);
+  const closeSidebar = useUIStore((state) => state.closeSidebar);
+  const pathname = usePathname();
+
+  // Close sidebar on route change
+  useEffect(() => {
+    closeSidebar();
+  }, [pathname, closeSidebar]);
+
+  if (!isSidebarOpen) return null;
+
+  return (
+    <div className="relative z-50 lg:hidden">
+      <div className="fixed inset-0 bg-zinc-900/80 backdrop-blur-sm" onClick={closeSidebar} />
+      <div className="fixed inset-0 flex">
+        <div className="relative mr-16 flex w-full max-w-xs flex-1">
+          <div className="absolute left-full top-0 flex w-16 justify-center pt-5">
+            <button type="button" className="-m-2.5 p-2.5" onClick={closeSidebar}>
+              <span className="sr-only">Tutup sidebar</span>
+              <X className="h-6 w-6 text-white" aria-hidden="true" />
+            </button>
+          </div>
+          <Sidebar />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Sidebar() {
   const pathname = usePathname();

@@ -1,10 +1,12 @@
 import { ReactNode } from "react";
-import { Sidebar } from "@/components/layout/sidebar";
+import { Sidebar, MobileSidebar } from "@/components/layout/sidebar";
 import { Topbar } from "@/components/layout/topbar";
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
     <div className="h-screen flex bg-white dark:bg-black font-sans">
+      <MobileSidebar />
+
       {/* Static sidebar for desktop */}
       <div className="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 z-50">
         <Sidebar />
