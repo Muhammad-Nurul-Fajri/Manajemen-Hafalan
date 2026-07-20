@@ -19,12 +19,19 @@ interface Teacher {
   _count: { students: number; classes: number };
 }
 
+interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
 export default function AdminTeachersPage() {
   const [teachers, setTeachers] = useState<Teacher[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-  const [meta, setMeta] = useState<any>({});
+  const [meta, setMeta] = useState<PaginationMeta>({ page: 1, limit: 10, total: 0, totalPages: 0 });
   const [showAddForm, setShowAddForm] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -37,7 +44,7 @@ export default function AdminTeachersPage() {
         setTeachers(data.data);
         setMeta(data.meta);
       }
-    } catch (e) {
+    } catch {
       toast.error("Gagal mengambil data ustadz.");
     } finally {
       setIsLoading(false);
@@ -45,7 +52,9 @@ export default function AdminTeachersPage() {
   }, []);
 
   useEffect(() => {
-    fetchTeachers();
+    Promise.resolve().then(() => {
+      fetchTeachers();
+    });
   }, [fetchTeachers]);
 
   const handleSearch = debounce((value: string) => {
@@ -73,7 +82,7 @@ export default function AdminTeachersPage() {
       } else {
         toast.error(data.message || "Gagal menambahkan ustadz.");
       }
-    } catch (e) {
+    } catch {
       toast.error("Terjadi kesalahan server.");
     } finally {
       setIsSubmitting(false);
