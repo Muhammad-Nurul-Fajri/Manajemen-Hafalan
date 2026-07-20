@@ -9,13 +9,21 @@ const JWT_SECRET = new TextEncoder().encode(
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // 1. Exclude public assets, static files, and authentication API routes
+  // 1. Exclude public assets and static files
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/static") ||
     pathname.startsWith("/favicon.ico") ||
-    pathname.includes(".") || // files in public directory (e.g. globe.svg)
-    pathname.startsWith("/api/auth") // allow auth APIs
+    pathname.includes(".") // files in public directory (e.g. globe.svg)
+  ) {
+    return NextResponse.next();
+  }
+
+  // 1b. Exclude public authentication API routes
+  if (
+    pathname === "/api/auth/login" || 
+    pathname === "/api/auth/register" || 
+    pathname === "/api/auth/logout"
   ) {
     return NextResponse.next();
   }

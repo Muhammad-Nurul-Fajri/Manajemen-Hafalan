@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
       return errorResponse("Student not found or not assigned to you", 404);
     }
 
-    let gradeDetails = {};
+    let gradeDetails: { score?: number; grade?: string } = {};
     if (type === "QIRAAH" && score !== undefined) {
       const calc = calculateGrade(Number(score));
       gradeDetails = {
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Use a transaction to create memorization and notification
-    const result = await prisma.$transaction(async (tx) => {
+    const result = await prisma.$transaction(async (tx: any) => {
       const memo = await tx.memorization.create({
         data: {
           studentId: student.id,

@@ -1,4 +1,4 @@
-import { FileQuestion, Inbox } from "lucide-react";
+import { Inbox } from "lucide-react";
 
 interface EmptyStateProps {
   title: string;

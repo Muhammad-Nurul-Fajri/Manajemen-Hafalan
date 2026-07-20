@@ -79,8 +79,7 @@ export async function POST(request: NextRequest) {
           role: "PARENT",
         },
       },
-      "Parent registration successful",
-      201
+      "Parent registration successful"
     );
   } catch (error) {
     console.error("Register API error:", error);

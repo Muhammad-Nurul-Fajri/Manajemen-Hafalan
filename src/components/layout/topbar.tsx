@@ -12,7 +12,7 @@ export function Topbar() {
 
   const handleLogout = async () => {
     try {
-      // Opt: Call logout API here to clear session
+      await fetch("/api/auth/logout", { method: "POST" });
       clearAuth();
       toast.success("Berhasil keluar");
       router.push("/login");
