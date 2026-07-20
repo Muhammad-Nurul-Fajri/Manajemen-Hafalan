@@ -22,11 +22,17 @@ const formSchema = z.object({
   notes: z.string().optional(),
 });
 
+interface StudentOption {
+  id: number;
+  nis: string;
+  fullName: string;
+}
+
 type FormValues = z.infer<typeof formSchema>;
 
 export default function AddMemorizationPage() {
   const router = useRouter();
-  const [students, setStudents] = useState<any[]>([]);
+  const [students, setStudents] = useState<StudentOption[]>([]);
   const [isLoadingStudents, setIsLoadingStudents] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
 

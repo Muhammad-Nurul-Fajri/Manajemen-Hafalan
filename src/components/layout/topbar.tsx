@@ -1,15 +1,15 @@
 "use client";
 
-import { useAuthStore } from "@/store/auth-store";
-import { useUIStore } from "@/store/ui-store";
+import { useAuthStore, AuthState } from "@/store/auth-store";
+import { useUIStore, UIState } from "@/store/ui-store";
 import { LogOut, Menu, User as UserIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
 export function Topbar() {
-  const user = useAuthStore((state: any) => state.user);
-  const clearAuth = useAuthStore((state: any) => state.clearAuth);
-  const toggleSidebar = useUIStore((state) => state.toggleSidebar);
+  const user = useAuthStore((state: AuthState) => state.user);
+  const clearAuth = useAuthStore((state: AuthState) => state.clearAuth);
+  const toggleSidebar = useUIStore((state: UIState) => state.toggleSidebar);
   const router = useRouter();
 
   const handleLogout = async () => {

@@ -20,21 +20,21 @@ export default function ParentNotificationsPage() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const fetchNotifications = async () => {
-    try {
-      const res = await fetch("/api/parent/notifications");
-      const data = await res.json();
-      if (data.success) {
-        setNotifications(data.data);
-      }
-    } catch (e) {
-      toast.error("Gagal memuat notifikasi.");
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   useEffect(() => {
+    const fetchNotifications = async () => {
+      try {
+        const res = await fetch("/api/parent/notifications");
+        const data = await res.json();
+        if (data.success) {
+          setNotifications(data.data);
+        }
+      } catch {
+        toast.error("Gagal memuat notifikasi.");
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
     fetchNotifications();
   }, []);
 
@@ -50,7 +50,7 @@ export default function ParentNotificationsPage() {
         setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
         toast.success("Semua notifikasi ditandai sudah dibaca");
       }
-    } catch (e) {
+    } catch {
       toast.error("Gagal menandai notifikasi.");
     }
   };
@@ -66,7 +66,7 @@ export default function ParentNotificationsPage() {
       if (data.success) {
         setNotifications(prev => prev.map(n => n.id === id ? { ...n, isRead: true } : n));
       }
-    } catch (e) {
+    } catch {
       // silent
     }
   };
