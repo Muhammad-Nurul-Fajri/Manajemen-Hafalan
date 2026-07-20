@@ -18,13 +18,20 @@ interface Memorization {
   details: { surah: string; startVerse: number; endVerse: number; grade: string | null; score: number | null }[];
 }
 
+interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
 export default function AdminMemorizationsPage() {
   const [memorizations, setMemorizations] = useState<Memorization[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [filterType, setFilterType] = useState("");
   const [page, setPage] = useState(1);
-  const [meta, setMeta] = useState<any>({});
+  const [meta, setMeta] = useState<PaginationMeta>({ page: 1, limit: 10, total: 0, totalPages: 0 });
 
   const fetchMemorizations = useCallback(async (searchQuery = "", typeFilter = "", pageNum = 1) => {
     setIsLoading(true);
@@ -35,7 +42,7 @@ export default function AdminMemorizationsPage() {
         setMemorizations(data.data);
         setMeta(data.meta);
       }
-    } catch (e) {
+    } catch {
       toast.error("Gagal mengambil data hafalan.");
     } finally {
       setIsLoading(false);
@@ -43,7 +50,9 @@ export default function AdminMemorizationsPage() {
   }, []);
 
   useEffect(() => {
-    fetchMemorizations();
+    Promise.resolve().then(() => {
+      fetchMemorizations();
+    });
   }, [fetchMemorizations]);
 
   const handleSearch = debounce((value: string) => {
@@ -95,8 +104,8 @@ export default function AdminMemorizationsPage() {
           >
             <option value="">Semua Jenis Setoran</option>
             <option value="ZIYADAH">Ziyadah</option>
-            <option value="MURAJAAH">Muraja'ah</option>
-            <option value="QIRAAH">Qira'ah</option>
+            <option value="MURAJAAH">Muraja&apos;ah</option>
+            <option value="QIRAAH">Qira&apos;ah</option>
           </select>
         </div>
       </div>

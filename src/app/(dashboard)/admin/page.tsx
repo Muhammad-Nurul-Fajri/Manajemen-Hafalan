@@ -1,6 +1,6 @@
 "use client";
 
-import { useAuthStore } from "@/store/auth-store";
+import { useAuthStore, AuthState } from "@/store/auth-store";
 import { Users, GraduationCap, BookOpen, Clock, Activity, ArrowUpRight, FileText } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
@@ -9,9 +9,38 @@ import { CardSkeleton } from "@/components/shared/loading-skeleton";
 import Link from "next/link";
 import { formatDate } from "@/lib/utils";
 
+interface DashboardStats {
+  totalTeachers: number;
+  totalStudents: number;
+  todayMemorizations: number;
+  notMemorized: number;
+}
+
+interface ActivityItem {
+  id: number;
+  userId: number | null;
+  action: string;
+  entity: string;
+  entityId: number | null;
+  details: string | null;
+  createdAt: string;
+  user: {
+    name: string;
+    avatar: string | null;
+    role: {
+      name: string;
+    };
+  };
+}
+
+interface DashboardData {
+  stats: DashboardStats;
+  recentActivity: ActivityItem[];
+}
+
 export default function AdminDashboard() {
-  const user = useAuthStore((state: any) => state.user);
-  const [data, setData] = useState<any>(null);
+  const user = useAuthStore((state: AuthState) => state.user);
+  const [data, setData] = useState<DashboardData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -50,7 +79,7 @@ export default function AdminDashboard() {
       {/* Header */}
       <div>
         <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
-          Assalamu'alaikum, {user?.name || "Admin"}
+          Assalamu&apos;alaikum, {user?.name || "Admin"}
         </h2>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
           Berikut adalah ringkasan aktivitas hafalan di pondok pesantren hari ini.
@@ -106,7 +135,7 @@ export default function AdminDashboard() {
           <div className="p-6 flex-1 overflow-y-auto">
             <div className="flow-root">
               <ul role="list" className="-mb-8">
-                {data?.recentActivity?.map((activity: any, itemIdx: number) => (
+                {data?.recentActivity?.map((activity: ActivityItem, itemIdx: number) => (
                   <li key={activity.id}>
                     <div className="relative pb-8">
                       {itemIdx !== data.recentActivity.length - 1 ? (
