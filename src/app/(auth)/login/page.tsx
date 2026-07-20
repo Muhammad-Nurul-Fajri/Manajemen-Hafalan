@@ -13,7 +13,7 @@ import toast from "react-hot-toast";
 const loginSchema = z.object({
   email: z.string().email({ message: "Email tidak valid" }),
   password: z.string().min(6, { message: "Password minimal 6 karakter" }),
-  rememberMe: z.boolean().default(false),
+  rememberMe: z.boolean(),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;

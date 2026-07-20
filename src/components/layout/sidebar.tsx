@@ -19,8 +19,8 @@ import { cn } from "@/lib/utils";
 import { useEffect } from "react";
 
 export function MobileSidebar() {
-  const isSidebarOpen = useUIStore((state) => state.isSidebarOpen);
-  const closeSidebar = useUIStore((state) => state.closeSidebar);
+  const isSidebarOpen = useUIStore((state: any) => state.isSidebarOpen);
+  const closeSidebar = useUIStore((state: any) => state.closeSidebar);
   const pathname = usePathname();
 
   // Close sidebar on route change
@@ -50,7 +50,7 @@ export function MobileSidebar() {
 
 export function Sidebar() {
   const pathname = usePathname();
-  const user = useAuthStore((state) => state.user);
+  const user = useAuthStore((state: any) => state.user);
   const role = user?.role?.toUpperCase() || "";
 
   const adminLinks = [
