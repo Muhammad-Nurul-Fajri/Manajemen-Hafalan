@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
 export function Topbar() {
-  const user = useAuthStore((state) => state.user);
-  const clearAuth = useAuthStore((state) => state.clearAuth);
+  const user = useAuthStore((state: any) => state.user);
+  const clearAuth = useAuthStore((state: any) => state.clearAuth);
   const router = useRouter();
 
   const handleLogout = async () => {
