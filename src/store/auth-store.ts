@@ -23,7 +23,7 @@ export interface UserAuthData {
   } | null;
 }
 
-interface AuthState {
+export interface AuthState {
   user: UserAuthData | null;
   token: string | null;
   isAuthenticated: boolean;

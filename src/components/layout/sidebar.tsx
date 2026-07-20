@@ -1,7 +1,7 @@
 "use client";
 
-import { useAuthStore } from "@/store/auth-store";
-import { useUIStore } from "@/store/ui-store";
+import { useAuthStore, AuthState } from "@/store/auth-store";
+import { useUIStore, UIState } from "@/store/ui-store";
 import { 
   BookOpen, 
   LayoutDashboard, 
@@ -19,8 +19,8 @@ import { cn } from "@/lib/utils";
 import { useEffect } from "react";
 
 export function MobileSidebar() {
-  const isSidebarOpen = useUIStore((state: any) => state.isSidebarOpen);
-  const closeSidebar = useUIStore((state: any) => state.closeSidebar);
+  const isSidebarOpen = useUIStore((state: UIState) => state.isSidebarOpen);
+  const closeSidebar = useUIStore((state: UIState) => state.closeSidebar);
   const pathname = usePathname();
 
   // Close sidebar on route change
@@ -50,7 +50,7 @@ export function MobileSidebar() {
 
 export function Sidebar() {
   const pathname = usePathname();
-  const user = useAuthStore((state: any) => state.user);
+  const user = useAuthStore((state: AuthState) => state.user);
   const role = user?.role?.toUpperCase() || "";
 
   const adminLinks = [

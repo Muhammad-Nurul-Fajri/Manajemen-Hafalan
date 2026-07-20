@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { checkRole, errorResponse, successResponse } from "@/lib/auth-middleware";
+import { Prisma, MemorizationType } from "@prisma/client";
 
 export async function GET(request: NextRequest) {
   try {
@@ -13,12 +14,12 @@ export async function GET(request: NextRequest) {
     const search = searchParams.get("search") || "";
     const type = searchParams.get("type") || "";
     
-    const where: any = {};
+    const where: Prisma.MemorizationWhereInput = {};
     if (search) {
       where.student = { fullName: { contains: search } };
     }
     if (type) {
-      where.type = type;
+      where.type = type as MemorizationType;
     }
 
     const [memorizations, total] = await Promise.all([

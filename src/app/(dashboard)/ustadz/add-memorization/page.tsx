@@ -75,7 +75,7 @@ export default function AddMemorizationPage() {
       } else {
         toast.error(result.message || "Gagal menyimpan setoran.");
       }
-    } catch (e) {
+    } catch {
       toast.error("Terjadi kesalahan server.");
     } finally {
       setIsSubmitting(false);
@@ -99,7 +99,7 @@ export default function AddMemorizationPage() {
           Input Setoran Hafalan
         </h2>
         <p className="mt-2 text-emerald-50 max-w-lg">
-          Rekam capaian setoran Ziyadah, Murajaah, atau Qira'ah santri binaan Anda dengan teliti.
+          Rekam capaian setoran Ziyadah, Murajaah, atau Qira&apos;ah santri binaan Anda dengan teliti.
         </p>
       </div>
 
@@ -134,7 +134,7 @@ export default function AddMemorizationPage() {
               >
                 <option value="ZIYADAH">Ziyadah (Hafalan Baru)</option>
                 <option value="MURAJAAH">Murajaah (Hafalan Lama)</option>
-                <option value="QIRAAH">Qira'ah (Membaca)</option>
+                <option value="QIRAAH">Qira&apos;ah (Membaca)</option>
               </select>
             </div>
 
