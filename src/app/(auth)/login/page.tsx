@@ -63,7 +63,7 @@ function LoginForm() {
       } else {
         toast.error(result.message || "Gagal login, periksa kredensial Anda.");
       }
-    } catch (error) {
+    } catch {
       toast.error("Terjadi kesalahan pada server.");
     } finally {
       setIsLoading(false);

@@ -18,7 +18,7 @@ export function Topbar() {
       clearAuth();
       toast.success("Berhasil keluar");
       router.push("/login");
-    } catch (error) {
+    } catch {
       toast.error("Gagal keluar");
     }
   };

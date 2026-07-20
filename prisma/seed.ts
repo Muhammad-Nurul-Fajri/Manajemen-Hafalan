@@ -148,7 +148,7 @@ async function main() {
   const room2 = await prisma.room.create({
     data: { name: "Halaqah Abu Bakar A-2", description: "Lantai 1 Masjid Subulussalam Sayap Kiri" },
   });
-  const room3 = await prisma.room.create({
+  await prisma.room.create({
     data: { name: "Halaqah Umar B-1", description: "Lantai 2 Masjid Subulussalam Sayap Kanan" },
   });
 
