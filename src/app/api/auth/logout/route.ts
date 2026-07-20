@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { successResponse } from "@/lib/auth-middleware";
@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
             },
           });
         }
-      } catch (err) {
+      } catch {
         // Ignore logging error if user not authenticated
       }
     }

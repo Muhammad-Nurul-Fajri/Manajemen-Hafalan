@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAuthenticatedUser, errorResponse, successResponse } from "@/lib/auth-middleware";
 
-export async function GET(request: NextRequest) {
+export async function GET(_request: NextRequest) {
   try {
     const user = await getAuthenticatedUser();
     if (!user || user.role !== "PARENT") return errorResponse("Unauthorized", 401);
