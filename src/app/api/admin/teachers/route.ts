@@ -115,3 +115,120 @@ export async function POST(request: NextRequest) {
     return errorResponse("Internal server error", 500);
   }
 }
+
+export async function PUT(request: NextRequest) {
+  try {
+    const user = await checkRole(["ADMIN"]);
+    if (!user) return errorResponse("Unauthorized", 401);
+
+    const data = await request.json();
+    const { id, email, password, fullName, nip, gender, phone, address, isActive } = data;
+
+    if (!id || !email || !fullName || !gender) {
+      return errorResponse("Missing required fields (id, email, fullName, gender)", 400);
+    }
+
+    const teacher = await prisma.teacher.findUnique({
+      where: { id: parseInt(id) },
+      include: { user: true },
+    });
+    if (!teacher) return errorResponse("Ustadz tidak ditemukan", 404);
+
+    // Check for duplicate email
+    const duplicate = await prisma.user.findFirst({
+      where: {
+        email,
+        id: { not: teacher.userId },
+      },
+    });
+    if (duplicate) return errorResponse("Email sudah terdaftar pada pengguna lain", 409);
+
+    const result = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+      // Prepare user update data
+      const userUpdate: Record<string, any> = {
+        email,
+        name: fullName,
+        isActive: isActive === undefined ? true : Boolean(isActive),
+      };
+
+      if (password) {
+        userUpdate.password = await bcrypt.hash(password, 10);
+      }
+
+      await tx.user.update({
+        where: { id: teacher.userId },
+        data: userUpdate,
+      });
+
+      const updatedTeacher = await tx.teacher.update({
+        where: { id: teacher.id },
+        data: {
+          fullName,
+          nip: nip || null,
+          gender,
+          phone: phone || null,
+          address: address || null,
+        },
+        include: {
+          user: { select: { id: true, email: true, isActive: true } },
+        },
+      });
+
+      await tx.activityLog.create({
+        data: {
+          userId: user.id,
+          action: "UPDATE",
+          entity: "TEACHER",
+          entityId: teacher.id,
+          details: `Admin memperbarui data ustadz: ${fullName}`,
+        },
+      });
+
+      return updatedTeacher;
+    });
+
+    return successResponse(result, "Teacher updated successfully");
+  } catch (error) {
+    console.error("PUT /api/admin/teachers error:", error);
+    return errorResponse("Internal server error", 500);
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  try {
+    const user = await checkRole(["ADMIN"]);
+    if (!user) return errorResponse("Unauthorized", 401);
+
+    const { searchParams } = request.nextUrl;
+    const idStr = searchParams.get("id");
+    if (!idStr) return errorResponse("Teacher ID is required", 400);
+
+    const teacherId = parseInt(idStr);
+    const teacher = await prisma.teacher.findUnique({
+      where: { id: teacherId },
+    });
+    if (!teacher) return errorResponse("Ustadz tidak ditemukan", 404);
+
+    await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+      // Deleting the user will cascade delete the teacher due to relation configuration
+      await tx.user.delete({
+        where: { id: teacher.userId },
+      });
+
+      await tx.activityLog.create({
+        data: {
+          userId: user.id,
+          action: "DELETE",
+          entity: "TEACHER",
+          entityId: teacherId,
+          details: `Admin menghapus ustadz: ${teacher.fullName}`,
+        },
+      });
+    });
+
+    return successResponse(null, "Teacher deleted successfully");
+  } catch (error) {
+    console.error("DELETE /api/admin/teachers error:", error);
+    return errorResponse("Internal server error", 500);
+  }
+}

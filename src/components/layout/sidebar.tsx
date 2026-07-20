@@ -11,7 +11,9 @@ import {
   Bell, 
   Settings,
   BookMarked,
-  X
+  X,
+  UserCheck,
+  Building
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -57,6 +59,8 @@ export function Sidebar() {
     { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
     { name: "Manajemen Ustadz", href: "/admin/teachers", icon: Users },
     { name: "Manajemen Santri", href: "/admin/students", icon: GraduationCap },
+    { name: "Manajemen Wali", href: "/admin/parents", icon: UserCheck },
+    { name: "Kelas & Kamar", href: "/admin/classes", icon: Building },
     { name: "Hafalan", href: "/admin/memorizations", icon: BookMarked },
     { name: "Laporan", href: "/admin/reports", icon: FileText },
     { name: "Pengaturan", href: "/admin/settings", icon: Settings },
