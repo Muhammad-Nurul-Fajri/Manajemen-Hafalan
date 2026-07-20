@@ -189,7 +189,14 @@ export default function LoginPage() {
             <LoginForm />
           </Suspense>
 
-          <div className="mt-8 pt-6 border-t border-zinc-200 dark:border-zinc-800 text-center">
+          <div className="mt-6 text-center text-sm text-zinc-600 dark:text-zinc-400">
+            Belum punya akun Orang Tua?{" "}
+            <a href="/register" className="font-semibold text-emerald-600 hover:text-emerald-500 dark:text-emerald-400 transition-colors">
+              Daftar disini
+            </a>
+          </div>
+
+          <div className="mt-6 pt-6 border-t border-zinc-200 dark:border-zinc-800 text-center">
             <p className="text-xs text-zinc-500 dark:text-zinc-500">
               Versi 1.0.0 &copy; {new Date().getFullYear()} Pondok Pesantren Subulussalam
             </p>
