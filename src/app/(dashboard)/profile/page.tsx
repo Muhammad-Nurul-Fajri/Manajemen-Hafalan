@@ -86,7 +86,7 @@ export default function UnifiedProfilePage() {
       if (data.success) {
         toast.success("Profil berhasil diperbarui!");
         if (authUser) {
-          setAuth({ ...authUser, name });
+          useAuthStore.getState().updateUser({ name });
         }
       } else {
         toast.error(data.message || "Gagal memperbarui profil.");
