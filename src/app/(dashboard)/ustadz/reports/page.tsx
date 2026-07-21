@@ -98,7 +98,8 @@ export default function UstadzReportsPage() {
         end: endDate || undefined,
       });
       toast.success("Rapor PDF berhasil diunduh");
-    } catch {
+    } catch (error) {
+      console.error("PDF generation failed:", error);
       toast.error("Gagal mencetak rapor PDF");
     } finally {
       setIsGeneratingPDF(false);

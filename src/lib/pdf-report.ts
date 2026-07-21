@@ -120,10 +120,16 @@ export function generateStudentPDF(data: PDFReportData, dateRange?: { start?: st
   doc.text("NIS", margin + 4, currentY + 12);
   doc.text("Jenis Kelamin", margin + 4, currentY + 18);
 
+  const genderText = data.student.gender === "LAKI_LAKI" 
+    ? "Laki-laki" 
+    : data.student.gender === "PEREMPUAN" 
+      ? "Perempuan" 
+      : data.student.gender || "—";
+
   doc.setFont("helvetica", "normal");
   doc.text(`: ${data.student.fullName}`, margin + 35, currentY + 6);
   doc.text(`: ${data.student.nis}`, margin + 35, currentY + 12);
-  doc.text(`: ${data.student.gender}`, margin + 35, currentY + 18);
+  doc.text(`: ${genderText}`, margin + 35, currentY + 18);
 
   // Metadata Right Columns
   doc.setFont("helvetica", "bold");
