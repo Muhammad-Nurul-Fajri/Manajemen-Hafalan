@@ -65,12 +65,20 @@ export default async function UstadzMyStudentsPage() {
                   <BookMarked className="w-4 h-4 text-blue-500" />
                   <span>{student._count.memorizations} Setoran</span>
                 </div>
-                <Link 
-                  href={`/ustadz/add-memorization?studentId=${student.id}`}
-                  className="text-xs font-medium bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-400 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1"
-                >
-                  <Activity className="w-3 h-3" /> Input Setoran
-                </Link>
+                <div className="flex items-center gap-2">
+                  <Link 
+                    href={`/ustadz/students/${student.id}`}
+                    className="text-xs font-medium bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 px-3 py-1.5 rounded-lg transition-colors"
+                  >
+                    Detail
+                  </Link>
+                  <Link 
+                    href={`/ustadz/add-memorization?studentId=${student.id}`}
+                    className="text-xs font-medium bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-400 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1"
+                  >
+                    <Activity className="w-3 h-3" /> Input Setoran
+                  </Link>
+                </div>
               </div>
             </div>
           ))}
