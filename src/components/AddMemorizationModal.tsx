@@ -66,9 +66,8 @@ export default function AddMemorizationModal({ onAdded }: AddMemorizationModalPr
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button variant="default">Tambah Setoran</Button>
-      </DialogTrigger>
+      <DialogTrigger render={<Button variant="default">Tambah Setoran</Button>} />
+
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>Tambah Setoran Hafalan</DialogTitle>

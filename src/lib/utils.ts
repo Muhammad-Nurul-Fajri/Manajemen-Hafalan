@@ -48,3 +48,16 @@ export function getStatusBadge(status: string) {
   }
   return { label: "Mengulang", variant: "danger" };
 }
+
+export function calculateGrade(score: number): { label: string; variant: "success" | "warning" | "danger" } {
+  if (score >= 90) {
+    return { label: "Mumtaz", variant: "success" };
+  } else if (score >= 80) {
+    return { label: "Jayyid Jiddan", variant: "success" };
+  } else if (score >= 70) {
+    return { label: "Jayyid", variant: "warning" };
+  } else {
+    return { label: "Maqbul / Kurang", variant: "danger" };
+  }
+}
+
