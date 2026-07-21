@@ -17,3 +17,34 @@ export function debounce<T extends (...args: any[]) => any>(func: T, wait: numbe
     timeout = setTimeout(() => func(...args), wait);
   };
 }
+
+export function formatDateShort(date: Date | string) {
+  if (!date) return "";
+  const d = typeof date === "string" ? new Date(date) : date;
+  if (isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+export function getMemorizationTypeLabel(type: string) {
+  switch (type?.toUpperCase()) {
+    case "ZIYADAH":
+      return "Ziyadah";
+    case "MURAJAAH":
+      return "Murajaah";
+    case "QIRAAH":
+      return "Qira'ah";
+    default:
+      return type || "";
+  }
+}
+
+export function getStatusBadge(status: string) {
+  if (status === "PASSED") {
+    return { label: "Lulus", variant: "success" };
+  }
+  return { label: "Mengulang", variant: "danger" };
+}
