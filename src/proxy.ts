@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
+import { prisma } from "@/lib/prisma";
 
 const JWT_SECRET = new TextEncoder().encode(
   process.env.JWT_SECRET || "subulussalam-hafalan-jwt-secret-key-2024-very-secure"
@@ -56,7 +57,21 @@ export async function proxy(request: NextRequest) {
   // 5. If token exists, verify it
   try {
     const { payload } = await jwtVerify(token, JWT_SECRET);
-    const userRole = (payload.role as string)?.toUpperCase();
+    const userId = Number(payload.userId);
+
+    // Verify user exists in database
+    const dbUser = await prisma.user.findUnique({
+      where: { id: userId },
+      include: { role: true }
+    });
+
+    if (!dbUser || !dbUser.isActive) {
+      const response = NextResponse.redirect(new URL("/login?error=SessionExpired", request.url));
+      response.cookies.delete("token");
+      return response;
+    }
+
+    const userRole = dbUser.role.name.toUpperCase();
 
     // If logged-in user tries to visit login/register, redirect them to dashboard
     if (isPublicRoute || pathname === "/") {
@@ -84,9 +99,9 @@ export async function proxy(request: NextRequest) {
 
     // Pass user info downstream in headers for route handlers
     const requestHeaders = new Headers(request.headers);
-    requestHeaders.set("x-user-id", String(payload.userId));
-    requestHeaders.set("x-user-email", String(payload.email));
-    requestHeaders.set("x-user-role", String(payload.role));
+    requestHeaders.set("x-user-id", String(dbUser.id));
+    requestHeaders.set("x-user-email", dbUser.email);
+    requestHeaders.set("x-user-role", dbUser.role.name);
 
     return NextResponse.next({
       request: {
