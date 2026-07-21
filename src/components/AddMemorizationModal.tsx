@@ -75,8 +75,8 @@ export default function AddMemorizationModal({ onAdded }: AddMemorizationModalPr
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
-            <Input label="Student ID" {...register("studentId", { valueAsNumber: true })} type="number" required />
-            <Input label="Teacher ID" {...register("teacherId", { valueAsNumber: true })} type="number" required />
+            <Input placeholder="Student ID" {...register("studentId", { valueAsNumber: true })} type="number" required />
+            <Input placeholder="Teacher ID" {...register("teacherId", { valueAsNumber: true })} type="number" required />
             <Controller
               control={control}
               name="type"
@@ -110,7 +110,7 @@ export default function AddMemorizationModal({ onAdded }: AddMemorizationModalPr
                 </Select>
               )}
             />
-            <Textarea label="Catatan" {...register("notes")} rows={2} />
+            <Textarea placeholder="Catatan" {...register("notes")} rows={2} />
           </div>
           <div className="pt-4">
             <h3 className="font-medium mb-2">Detail Surah</h3>
