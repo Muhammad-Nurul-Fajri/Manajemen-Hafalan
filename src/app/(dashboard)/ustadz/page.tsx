@@ -1,8 +1,10 @@
+// src/app/(dashboard)/ustadz/page.tsx
 import { headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import { Users, BookMarked, Activity, CheckCircle, XCircle } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
+import UstadzDashboardCharts from "@/components/UstadzDashboardCharts";
 
 export const metadata = { title: "Ustadz Dashboard - SIMHAQ" };
 
@@ -31,6 +33,41 @@ export default async function UstadzDashboard() {
 
   const totalStudents = teacher.students.length;
   const todayMemorizations = teacher.memorizations.length;
+
+  // Retrieve all time memorization counts for charts
+  const allMemos = await prisma.memorization.findMany({
+    where: { teacherId: teacher.id },
+    select: {
+      type: true,
+      status: true,
+    }
+  });
+
+  let ziyadahCount = 0;
+  let murajaahCount = 0;
+  let qiraahCount = 0;
+  let passedCount = 0;
+  let notPassedCount = 0;
+
+  allMemos.forEach((m) => {
+    if (m.type === "ZIYADAH") ziyadahCount++;
+    else if (m.type === "MURAJAAH") murajaahCount++;
+    else if (m.type === "QIRAAH") qiraahCount++;
+
+    if (m.status === "PASSED") passedCount++;
+    else notPassedCount++;
+  });
+
+  const typeData = [
+    { name: "Ziyadah", jumlah: ziyadahCount },
+    { name: "Muraja'ah", jumlah: murajaahCount },
+    { name: "Qira'ah", jumlah: qiraahCount },
+  ];
+
+  const statusData = [
+    { name: "Lulus", jumlah: passedCount },
+    { name: "Mengulang", jumlah: notPassedCount },
+  ];
 
   return (
     <div className="space-y-6">
@@ -65,6 +102,9 @@ export default async function UstadzDashboard() {
           </div>
         </div>
       </div>
+
+      {/* Charts Section */}
+      <UstadzDashboardCharts typeData={typeData} statusData={statusData} />
 
       {/* Recent Activity */}
       <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm">
