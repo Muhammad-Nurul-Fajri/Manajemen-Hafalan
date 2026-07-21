@@ -7,6 +7,8 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { CardSkeleton } from "@/components/shared/loading-skeleton";
 import toast from "react-hot-toast";
 import { debounce, formatDateShort, getMemorizationTypeLabel, getStatusBadge } from "@/lib/utils";
+import { determineGrade } from "@/utils/grade";
+import GradeBadge from "@/components/GradeBadge";
 
 interface Memorization {
   id: number;
