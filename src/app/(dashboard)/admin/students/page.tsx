@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { GraduationCap, Plus, Search, Loader2, X } from "lucide-react";
+import { GraduationCap, Plus, Search, Loader2, X, Edit, Trash } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { EmptyState } from "@/components/shared/empty-state";
 import { CardSkeleton } from "@/components/shared/loading-skeleton";
