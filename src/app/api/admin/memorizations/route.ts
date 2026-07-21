@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { checkRole, errorResponse, successResponse } from "@/lib/auth-middleware";
 import { Prisma, MemorizationType } from "@prisma/client";
+import { createMemorization, updateMemorization, deleteMemorization } from "@/services/memorization";
 
 export async function GET(request: NextRequest) {
   try {
@@ -45,6 +46,53 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     console.error("API /admin/memorizations GET error:", error);
+    return errorResponse("Internal server error", 500);
+  }
+}
+
+// POST - Create new memorization
+export async function POST(request: Request) {
+  try {
+    const user = await checkRole(["ADMIN"]);
+    if (!user) return errorResponse("Unauthorized", 401);
+    const body = await request.json();
+    const result = await createMemorization(body);
+    return successResponse(result, "Memorization created successfully");
+  } catch (error) {
+    console.error("API /admin/memorizations POST error:", error);
+    return errorResponse("Internal server error", 500);
+  }
+}
+
+// PUT - Update memorization (expects id query param)
+export async function PUT(request: Request) {
+  try {
+    const user = await checkRole(["ADMIN"]);
+    if (!user) return errorResponse("Unauthorized", 401);
+    const { searchParams } = new URL(request.url);
+    const id = Number(searchParams.get("id"));
+    if (!id) return errorResponse("Missing id", 400);
+    const body = await request.json();
+    const result = await updateMemorization(id, body);
+    return successResponse(result, "Memorization updated successfully");
+  } catch (error) {
+    console.error("API /admin/memorizations PUT error:", error);
+    return errorResponse("Internal server error", 500);
+  }
+}
+
+// DELETE - Delete memorization (expects id query param)
+export async function DELETE(request: Request) {
+  try {
+    const user = await checkRole(["ADMIN"]);
+    if (!user) return errorResponse("Unauthorized", 401);
+    const { searchParams } = new URL(request.url);
+    const id = Number(searchParams.get("id"));
+    if (!id) return errorResponse("Missing id", 400);
+    const result = await deleteMemorization(id);
+    return successResponse(result, "Memorization deleted successfully");
+  } catch (error) {
+    console.error("API /admin/memorizations DELETE error:", error);
     return errorResponse("Internal server error", 500);
   }
 }
