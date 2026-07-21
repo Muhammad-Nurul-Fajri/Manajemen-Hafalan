@@ -77,27 +77,39 @@ export default function AddMemorizationModal({ onAdded }: AddMemorizationModalPr
           <div className="grid grid-cols-2 gap-4">
             <Input label="Student ID" {...register("studentId", { valueAsNumber: true })} type="number" required />
             <Input label="Teacher ID" {...register("teacherId", { valueAsNumber: true })} type="number" required />
-            <Select {...register("type")}> {/* simple text select */}
-              <SelectTrigger>
-                <SelectValue placeholder="Jenis Setoran" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="ZIYADAH">Ziyadah</SelectItem>
-                <SelectItem value="MURAJAAH">Murajaah</SelectItem>
-                <SelectItem value="QIRAAH">Qiraah</SelectItem>
-              </SelectContent>
-            </Select>
+            <Controller
+              control={control}
+              name="type"
+              render={({ field }) => (
+                <Select onValueChange={field.onChange} value={field.value}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Jenis Setoran" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="ZIYADAH">Ziyadah</SelectItem>
+                    <SelectItem value="MURAJAAH">Murajaah</SelectItem>
+                    <SelectItem value="QIRAAH">Qiraah</SelectItem>
+                  </SelectContent>
+                </Select>
+              )}
+            />
             <Input type="date" {...register("date")} required />
-            <Select {...register("status")}>
-              <SelectTrigger>
-                <SelectValue placeholder="Status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="PENDING">Pending</SelectItem>
-                <SelectItem value="COMPLETED">Completed</SelectItem>
-                <SelectItem value="REJECTED">Rejected</SelectItem>
-              </SelectContent>
-            </Select>
+            <Controller
+              control={control}
+              name="status"
+              render={({ field }) => (
+                <Select onValueChange={field.onChange} value={field.value}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="PENDING">Pending</SelectItem>
+                    <SelectItem value="COMPLETED">Completed</SelectItem>
+                    <SelectItem value="REJECTED">Rejected</SelectItem>
+                  </SelectContent>
+                </Select>
+              )}
+            />
             <Textarea label="Catatan" {...register("notes")} rows={2} />
           </div>
           <div className="pt-4">
