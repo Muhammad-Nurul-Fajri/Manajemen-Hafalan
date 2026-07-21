@@ -86,21 +86,19 @@ function AddMemorizationForm() {
   const getGradeLabel = (scoreStr: string) => {
     const score = Number(scoreStr);
     if (isNaN(score) || scoreStr === "") return "";
-    if (score >= 90 && score <= 100) return "Mumtaz (Istimewa)";
-    if (score >= 80 && score < 90) return "Jayyid Jiddan (Sangat Baik)";
-    if (score >= 70 && score < 80) return "Jayyid (Baik)";
-    if (score >= 60 && score < 70) return "Maqbul (Cukup)";
-    return "Dhaif (Kurang/Mengulang)";
+    if (score >= 90 && score <= 100) return "Mumtaz (Very Satisfactory / Special): Score 90 - 100. The reading is very fluent, perfect, and has almost no errors or only has 1 minor error.";
+    if (score >= 80 && score < 90) return "Jayyid Jiddan (Very Good): Score 80 - 89. The reading is fluent and good, but there are a few errors (around 2 - 3 errors) in the tajwid or makhraj.";
+    if (score >= 70 && score < 80) return "Jayyid (Good): Score 70 - 79. The reading is good but there are still several errors (around 4 errors) that need to be corrected.";
+    return "Maqbul / Kurang (<70)";
   };
 
   const getGradeBadgeColor = (scoreStr: string) => {
     const score = Number(scoreStr);
     if (isNaN(score) || scoreStr === "") return "bg-zinc-100 text-zinc-600";
-    if (score >= 90) return "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400";
-    if (score >= 80) return "bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-400";
-    if (score >= 70) return "bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-400";
-    if (score >= 60) return "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400";
-    return "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-400";
+    if (score >= 90) return "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400";
+    if (score >= 80) return "bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-400";
+    if (score >= 70) return "bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-400";
+    return "bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-400";
   };
 
   const onSubmit = async (e: React.FormEvent) => {
