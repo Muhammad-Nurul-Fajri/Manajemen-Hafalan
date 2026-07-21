@@ -3,6 +3,69 @@ import * as bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
+const FIRST_NAMES = [
+  "Ahmad", "Muhammad", "Ali", "Hasan", "Husain", "Abdurrahman", "Abdullah", "Umar", "Usman", "Abu Bakar",
+  "Zaid", "Sa'ad", "Sa'id", "Talhah", "Zubair", "Bilal", "Hamzah", "Salman", "Khalid", "Amru",
+  "Farhan", "Yusuf", "Ibrahim", "Ismail", "Ishaq", "Ya'qub", "Musa", "Harun", "Dawood", "Sulaiman",
+  "Fatimah", "Aisyah", "Khadijah", "Zainab", "Ruqayyah", "Ummu Kulsum", "Safiyyah", "Hafsah", "Saudah", "Juwayriyah"
+];
+
+const LAST_NAMES = [
+  "Al-Fatih", "Pratama", "Saputra", "Hidayat", "Kurniawan", "Sholeh", "Rabbani", "Mubarak", "Ramadhan", "Syahputra",
+  "Ghazali", "Wibowo", "Setiawan", "Utomo", "Nugroho", "Rahman", "Fauzi", "Assidiq", "Muttaqin", "Firmansyah",
+  "Al-Majid", "Akbar", "Sajid", "Luthfi", "Zaki", "Hafiz", "Karim", "Habibi", "Rosyid", "Munir"
+];
+
+const PLACES = ["Surakarta", "Sukoharjo", "Karanganyar", "Boyolali", "Sragen", "Klaten", "Wonogiri", "Yogyakarta", "Semarang", "Jakarta"];
+
+const JUZ_30_SURAHS = [
+  { name: "An-Naba'", number: 78, verses: 40 },
+  { name: "An-Nazi'at", number: 79, verses: 46 },
+  { name: "Abasa", number: 80, verses: 42 },
+  { name: "At-Takwir", number: 81, verses: 29 },
+  { name: "Al-Infitar", number: 82, verses: 19 },
+  { name: "Al-Mutaffifin", number: 83, verses: 36 },
+  { name: "Al-Inshiqaq", number: 84, verses: 25 },
+  { name: "Al-Buruj", number: 85, verses: 22 },
+  { name: "At-Tariq", number: 86, verses: 17 },
+  { name: "Al-A'la", number: 87, verses: 19 },
+  { name: "Al-Ghashiyah", number: 88, verses: 26 },
+  { name: "Al-Fajr", number: 89, verses: 30 },
+  { name: "Al-Balad", number: 90, verses: 20 },
+  { name: "Ash-Shams", number: 91, verses: 15 },
+  { name: "Al-Layl", number: 92, verses: 21 },
+  { name: "Ad-Duha", number: 93, verses: 11 },
+  { name: "Al-Inshirah", number: 94, verses: 8 },
+  { name: "At-Tin", number: 95, verses: 8 },
+  { name: "Al-'Alaq", number: 96, verses: 19 },
+  { name: "Al-Qadr", number: 97, verses: 5 },
+  { name: "Al-Bayyinah", number: 98, verses: 8 },
+  { name: "Az-Zalzalah", number: 99, verses: 8 },
+  { name: "Al-'Adiyat", number: 100, verses: 11 },
+  { name: "Al-Qari'ah", number: 101, verses: 11 },
+  { name: "At-Takathur", number: 102, verses: 8 },
+  { name: "Al-'Asr", number: 103, verses: 3 },
+  { name: "Al-Humazah", number: 104, verses: 9 },
+  { name: "Al-Fil", number: 105, verses: 5 },
+  { name: "Quraysh", number: 106, verses: 4 },
+  { name: "Al-Ma'un", number: 107, verses: 7 },
+  { name: "Al-Kauthar", number: 108, verses: 3 },
+  { name: "Al-Kafirun", number: 109, verses: 6 },
+  { name: "An-Nasr", number: 110, verses: 3 },
+  { name: "Al-Masad", number: 111, verses: 5 },
+  { name: "Al-Ikhlas", number: 112, verses: 4 },
+  { name: "Al-Falaq", number: 113, verses: 5 },
+  { name: "An-Nas", number: 114, verses: 6 }
+];
+
+function calculateGrade(score: number): string {
+  if (score >= 90 && score <= 100) return "Mumtaz";
+  if (score >= 80 && score < 90) return "Jayyid Jiddan";
+  if (score >= 70 && score < 80) return "Jayyid";
+  if (score >= 60 && score < 70) return "Maqbul";
+  return "Dhaif";
+}
+
 async function main() {
   console.log("Starting database seeding...");
 
@@ -53,333 +116,251 @@ async function main() {
 
   console.log("Created admin user.");
 
-  // 4. Create Teachers (Ustadz)
-  const ustadz1User = await prisma.user.create({
-    data: {
+  // 4. Create 3 Teachers (Ustadz)
+  const ustadzData = [
+    {
       email: "ahmad.fauzi@subulussalam.ac.id",
-      password: hashedPassword,
       name: "Ustadz Ahmad Fauzi, S.Pd.I",
-      roleId: ustadzRole.id,
-      isActive: true,
-    },
-  });
-
-  const teacher1 = await prisma.teacher.create({
-    data: {
-      userId: ustadz1User.id,
       nip: "198501012010121001",
-      fullName: "Ustadz Ahmad Fauzi, S.Pd.I",
       gender: "Laki-laki",
       phone: "081234567891",
       address: "Jl. Kyai Mojo No. 45, Kartasura, Sukoharjo",
     },
-  });
-
-  const ustadz2User = await prisma.user.create({
-    data: {
+    {
       email: "yusuf.mansur@subulussalam.ac.id",
-      password: hashedPassword,
       name: "Ustadz Muhammad Yusuf, Lc",
-      roleId: ustadzRole.id,
-      isActive: true,
-    },
-  });
-
-  const teacher2 = await prisma.teacher.create({
-    data: {
-      userId: ustadz2User.id,
       nip: "198803152015041002",
-      fullName: "Ustadz Muhammad Yusuf, Lc",
       gender: "Laki-laki",
       phone: "081298765433",
       address: "Kompleks Pondok Subulussalam, Gatak, Sukoharjo",
     },
-  });
+    {
+      email: "hasan.banna@subulussalam.ac.id",
+      name: "Ustadz Hasan Al-Banna, M.Pd",
+      nip: "199105202018081003",
+      gender: "Laki-laki",
+      phone: "081345678912",
+      address: "Mendungan RT 02/05, Pabelan, Kartasura",
+    }
+  ];
 
-  console.log("Created teachers.");
+  const teachers = [];
+  for (const t of ustadzData) {
+    const user = await prisma.user.create({
+      data: {
+        email: t.email,
+        password: hashedPassword,
+        name: t.name,
+        roleId: ustadzRole.id,
+        isActive: true,
+      },
+    });
 
-  // 5. Create Parents
-  const parent1User = await prisma.user.create({
-    data: {
-      email: "slamet.riyadi@gmail.com",
-      password: hashedPassword,
-      name: "H. Slamet Riyadi",
-      roleId: parentRole.id,
-      isActive: true,
-    },
-  });
+    const teacher = await prisma.teacher.create({
+      data: {
+        userId: user.id,
+        nip: t.nip,
+        fullName: t.name,
+        gender: t.gender,
+        phone: t.phone,
+        address: t.address,
+      },
+    });
+    teachers.push(teacher);
+  }
 
-  const parent1 = await prisma.parent.create({
-    data: {
-      userId: parent1User.id,
-      fatherName: "H. Slamet Riyadi",
-      motherName: "Hj. Aminah",
-      phone: "081234567890",
-      address: "Solo Baru, Sektor II, Sukoharjo",
-    },
-  });
+  console.log("Created 3 teachers.");
 
-  const parent2User = await prisma.user.create({
-    data: {
-      email: "bambang.h@gmail.com",
-      password: hashedPassword,
-      name: "Ir. Bambang Hermawan",
-      roleId: parentRole.id,
-      isActive: true,
-    },
-  });
+  // 5. Create 20 Parents
+  const parents = [];
+  for (let i = 1; i <= 20; i++) {
+    const name = `Wali Murid ${i}`;
+    const user = await prisma.user.create({
+      data: {
+        email: `parent${i}@gmail.com`,
+        password: hashedPassword,
+        name: name,
+        roleId: parentRole.id,
+        isActive: true,
+      },
+    });
 
-  const parent2 = await prisma.parent.create({
-    data: {
-      userId: parent2User.id,
-      fatherName: "Ir. Bambang Hermawan",
-      motherName: "dr. Fatimah",
-      phone: "081298765432",
-      address: "Jl. Slamet Riyadi No. 120, Surakarta",
-    },
-  });
+    const parent = await prisma.parent.create({
+      data: {
+        userId: user.id,
+        fatherName: `Bapak Wali ${i}`,
+        motherName: `Ibu Wali ${i}`,
+        phone: `0812000000${String(i).padStart(2, "0")}`,
+        address: `Alamat Rumah Wali No. ${i}, Sukoharjo`,
+      },
+    });
+    parents.push(parent);
+  }
 
-  console.log("Created parents.");
+  console.log("Created 20 parents.");
 
   // 6. Create Rooms
-  const room1 = await prisma.room.create({
-    data: { name: "Halaqah Abu Bakar A-1", description: "Lantai 1 Masjid Subulussalam Sayap Kanan" },
-  });
-  const room2 = await prisma.room.create({
-    data: { name: "Halaqah Abu Bakar A-2", description: "Lantai 1 Masjid Subulussalam Sayap Kiri" },
-  });
-  await prisma.room.create({
-    data: { name: "Halaqah Umar B-1", description: "Lantai 2 Masjid Subulussalam Sayap Kanan" },
-  });
+  const rooms = [];
+  const roomNames = [
+    "Halaqah Abu Bakar A-1",
+    "Halaqah Abu Bakar A-2",
+    "Halaqah Umar B-1"
+  ];
+  for (let i = 0; i < 3; i++) {
+    const rm = await prisma.room.create({
+      data: {
+        name: roomNames[i],
+        description: `Ruangan Halaqah Belajar ${i + 1}`,
+      },
+    });
+    rooms.push(rm);
+  }
 
-  console.log("Created rooms.");
+  console.log("Created 3 rooms.");
 
-  // 7. Create Classes
-  const class1 = await prisma.class.create({
-    data: {
-      name: "Kelas VII-A (Ula)",
-      roomId: room1.id,
-      teacherId: teacher1.id,
-      capacity: 25,
-    },
-  });
+  // 7. Create 3 Classes
+  const classes = [];
+  const classNames = ["Kelas VII-A (Ula)", "Kelas VII-B (Ula)", "Kelas VIII-A (Wustha)"];
+  for (let i = 0; i < 3; i++) {
+    const cl = await prisma.class.create({
+      data: {
+        name: classNames[i],
+        roomId: rooms[i].id,
+        teacherId: teachers[i].id,
+        capacity: 40,
+      },
+    });
+    classes.push(cl);
+  }
 
-  const class2 = await prisma.class.create({
-    data: {
-      name: "Kelas VII-B (Ula)",
-      roomId: room2.id,
-      teacherId: teacher2.id,
-      capacity: 25,
-    },
-  });
+  console.log("Created 3 classes.");
 
-  console.log("Created classes.");
+  // 8. Create 100 Students distributed among 3 Ustadz
+  console.log("Generating 100 students...");
+  const students = [];
+  for (let i = 1; i <= 100; i++) {
+    const first = FIRST_NAMES[i % FIRST_NAMES.length];
+    const last = LAST_NAMES[i % LAST_NAMES.length];
+    const suffix = i > FIRST_NAMES.length ? ` ${Math.floor(i / FIRST_NAMES.length)}` : "";
+    const fullName = `${first} ${last}${suffix}`;
+    const gender = ["Aisyah", "Khadijah", "Zainab", "Ruqayyah", "Ummu Kulsum", "Safiyyah", "Hafsah", "Saudah", "Juwayriyah", "Fatimah"].includes(first) ? "Perempuan" : "Laki-laki";
+    const birthPlace = PLACES[i % PLACES.length];
+    const birthDate = new Date(2011, i % 12, (i % 28) + 1);
+    
+    // Distribute among the 3 ustadz (and 3 classes) round-robin
+    const teacherIndex = (i - 1) % 3;
+    const classIndex = (i - 1) % 3;
+    const parentIndex = (i - 1) % 20;
 
-  // 8. Create Students
-  const student1 = await prisma.student.create({
-    data: {
-      nis: "10001",
-      fullName: "Farhan Al-Fatih",
-      gender: "Laki-laki",
-      birthPlace: "Surakarta",
-      birthDate: new Date("2012-05-12"),
-      address: "Solo Baru, Sektor II, Sukoharjo",
-      status: "active",
-      teacherId: teacher1.id,
-      classId: class1.id,
-      parentId: parent1.id,
-    },
-  });
+    const student = await prisma.student.create({
+      data: {
+        nis: String(10000 + i),
+        fullName: fullName,
+        gender: gender,
+        birthPlace: birthPlace,
+        birthDate: birthDate,
+        address: `Jl. Santri Raya No. ${i}, Jawa Tengah`,
+        status: "active",
+        teacherId: teachers[teacherIndex].id,
+        classId: classes[classIndex].id,
+        parentId: parents[parentIndex].id,
+      },
+    });
+    students.push(student);
+  }
 
-  const student2 = await prisma.student.create({
-    data: {
-      nis: "10002",
-      fullName: "Zahra Salsabila",
-      gender: "Perempuan",
-      birthPlace: "Karanganyar",
-      birthDate: new Date("2012-08-20"),
-      address: "Solo Baru, Sektor II, Sukoharjo",
-      status: "active",
-      teacherId: teacher1.id,
-      classId: class1.id,
-      parentId: parent1.id, // linked to parent1 as sibling
-    },
-  });
+  console.log("Created 100 students.");
 
-  const student3 = await prisma.student.create({
-    data: {
-      nis: "10003",
-      fullName: "Muhammad Zaki",
-      gender: "Laki-laki",
-      birthPlace: "Yogyakarta",
-      birthDate: new Date("2012-02-14"),
-      address: "Jl. Adisucipto No. 56, Surakarta",
-      status: "active",
-      teacherId: teacher2.id,
-      classId: class2.id,
-      parentId: parent2.id,
-    },
-  });
-
-  console.log("Created students.");
-
-  // 9. Create Memorizations & Details (Ziyadah, Murajaah, Qira'ah)
+  // 9. Generate random memorization records for students to populate statistics
+  console.log("Generating random memorizations for students...");
   const today = new Date();
   const yesterday = new Date(today.getTime() - 24 * 60 * 60 * 1000);
   const twoDaysAgo = new Date(today.getTime() - 2 * 24 * 60 * 60 * 1000);
 
-  // Student 1 (Farhan) memorizations
-  const m1 = await prisma.memorization.create({
-    data: {
-      studentId: student1.id,
-      teacherId: teacher1.id,
-      type: MemorizationType.ZIYADAH,
-      date: twoDaysAgo,
-      status: MemorizationStatus.PASSED,
-      notes: "Sangat lancar, makhraj dan tajwid terjaga.",
-    },
-  });
-  await prisma.memorizationDetail.create({
-    data: {
-      memorizationId: m1.id,
-      surah: "An-Naba'",
-      surahNumber: 78,
-      startVerse: 1,
-      endVerse: 15,
-    },
-  });
+  // We seed random setoran records for each student
+  for (let i = 0; i < students.length; i++) {
+    const student = students[i];
+    const teacherId = student.teacherId!;
 
-  const m2 = await prisma.memorization.create({
-    data: {
-      studentId: student1.id,
-      teacherId: teacher1.id,
-      type: MemorizationType.MURAJAAH,
-      date: yesterday,
-      status: MemorizationStatus.PASSED,
-      notes: "Meningkatkan kelancaran.",
-    },
-  });
-  await prisma.memorizationDetail.create({
-    data: {
-      memorizationId: m2.id,
-      surah: "An-Naba'",
-      surahNumber: 78,
-      startVerse: 1,
-      endVerse: 15,
-    },
-  });
+    // Create 1 Ziyadah record (two days ago)
+    const surahIdx1 = i % JUZ_30_SURAHS.length;
+    const surah1 = JUZ_30_SURAHS[surahIdx1];
+    const endV1 = Math.min(10, surah1.verses);
 
-  const m3 = await prisma.memorization.create({
-    data: {
-      studentId: student1.id,
-      teacherId: teacher1.id,
-      type: MemorizationType.QIRAAH,
-      date: today,
-      status: MemorizationStatus.PASSED,
-      notes: "Kelancaran sangat baik, perlu hati-hati di ayat 8.",
-    },
-  });
-  await prisma.memorizationDetail.create({
-    data: {
-      memorizationId: m3.id,
-      surah: "An-Nazi'at",
-      surahNumber: 79,
-      startVerse: 1,
-      endVerse: 10,
-      score: 88,
-      grade: "Jayyid Jiddan",
-    },
-  });
+    const mZiyadah = await prisma.memorization.create({
+      data: {
+        studentId: student.id,
+        teacherId: teacherId,
+        type: MemorizationType.ZIYADAH,
+        date: twoDaysAgo,
+        status: MemorizationStatus.PASSED,
+        notes: "Makhraj lancar, bacaan baik.",
+      },
+    });
+    await prisma.memorizationDetail.create({
+      data: {
+        memorizationId: mZiyadah.id,
+        surah: surah1.name,
+        surahNumber: surah1.number,
+        startVerse: 1,
+        endVerse: endV1,
+      },
+    });
 
-  // Student 2 (Zahra) memorizations
-  const m4 = await prisma.memorization.create({
-    data: {
-      studentId: student2.id,
-      teacherId: teacher1.id,
-      type: MemorizationType.ZIYADAH,
-      date: yesterday,
-      status: MemorizationStatus.PASSED,
-      notes: "Mumtaz! Lancar sekali.",
-    },
-  });
-  await prisma.memorizationDetail.create({
-    data: {
-      memorizationId: m4.id,
-      surah: "An-Naba'",
-      surahNumber: 78,
-      startVerse: 1,
-      endVerse: 20,
-    },
-  });
+    // Create 1 Murajaah record (yesterday)
+    const mMurajaah = await prisma.memorization.create({
+      data: {
+        studentId: student.id,
+        teacherId: teacherId,
+        type: MemorizationType.MURAJAAH,
+        date: yesterday,
+        status: MemorizationStatus.PASSED,
+        notes: "Pengulangan materi hafalan sebelumnya.",
+      },
+    });
+    await prisma.memorizationDetail.create({
+      data: {
+        memorizationId: mMurajaah.id,
+        surah: surah1.name,
+        surahNumber: surah1.number,
+        startVerse: 1,
+        endVerse: endV1,
+      },
+    });
 
-  const m5 = await prisma.memorization.create({
-    data: {
-      studentId: student2.id,
-      teacherId: teacher1.id,
-      type: MemorizationType.QIRAAH,
-      date: today,
-      status: MemorizationStatus.PASSED,
-      notes: "Tajwid sempurna, makhraj mantap.",
-    },
-  });
-  await prisma.memorizationDetail.create({
-    data: {
-      memorizationId: m5.id,
-      surah: "An-Naba'",
-      surahNumber: 78,
-      startVerse: 1,
-      endVerse: 20,
-      score: 95,
-      grade: "Mumtaz",
-    },
-  });
+    // Create 1 Qira'ah record (today) with score
+    const surahIdx2 = (i + 1) % JUZ_30_SURAHS.length;
+    const surah2 = JUZ_30_SURAHS[surahIdx2];
+    const endV2 = Math.min(5, surah2.verses);
+    const scoreVal = 70 + (i % 26); // Score range: 70 - 95
+    const gradeVal = calculateGrade(scoreVal);
 
-  // Student 3 (Zaki) memorizations
-  const m6 = await prisma.memorization.create({
-    data: {
-      studentId: student3.id,
-      teacherId: teacher2.id,
-      type: MemorizationType.ZIYADAH,
-      date: yesterday,
-      status: MemorizationStatus.NOT_PASSED,
-      notes: "Banyak salah di makhraj huruf hijaiyah, perlu diulang besok.",
-    },
-  });
-  await prisma.memorizationDetail.create({
-    data: {
-      memorizationId: m6.id,
-      surah: "An-Naba'",
-      surahNumber: 78,
-      startVerse: 1,
-      endVerse: 10,
-    },
-  });
+    const mQiraah = await prisma.memorization.create({
+      data: {
+        studentId: student.id,
+        teacherId: teacherId,
+        type: MemorizationType.QIRAAH,
+        date: today,
+        status: scoreVal >= 60 ? MemorizationStatus.PASSED : MemorizationStatus.NOT_PASSED,
+        notes: "Ujian lisan kelancaran juz amma.",
+      },
+    });
+    await prisma.memorizationDetail.create({
+      data: {
+        memorizationId: mQiraah.id,
+        surah: surah2.name,
+        surahNumber: surah2.number,
+        startVerse: 1,
+        endVerse: endV2,
+        score: scoreVal,
+        grade: gradeVal,
+      },
+    });
+  }
 
-  const m7 = await prisma.memorization.create({
-    data: {
-      studentId: student3.id,
-      teacherId: teacher2.id,
-      type: MemorizationType.QIRAAH,
-      date: today,
-      status: MemorizationStatus.PASSED,
-      notes: "Ada perbaikan dibanding kemarin.",
-    },
-  });
-  await prisma.memorizationDetail.create({
-    data: {
-      memorizationId: m7.id,
-      surah: "An-Naba'",
-      surahNumber: 78,
-      startVerse: 1,
-      endVerse: 10,
-      score: 72,
-      grade: "Jayyid",
-    },
-  });
+  console.log("Created memorization records.");
 
-  console.log("Created memorization history.");
-
-  // 10. Announcements
+  // 10. Create Announcements
   await prisma.announcement.create({
     data: {
       title: "Pembukaan Halaqah Semester Ganjil 2026/2027",
@@ -400,49 +381,13 @@ async function main() {
 
   console.log("Created announcements.");
 
-  // 11. Notifications
-  await prisma.notification.create({
-    data: {
-      userId: parent1User.id,
-      title: "Setoran Ziyadah Baru: Farhan Al-Fatih",
-      message: "Farhan Al-Fatih telah menyetorkan Ziyadah Surah An-Naba' ayat 1-15 pada tanggal " + yesterday.toLocaleDateString(),
-      type: "assessment",
-      isRead: false,
-      data: JSON.stringify({ studentId: student1.id, memorizationId: m1.id }),
-    },
-  });
-
-  await prisma.notification.create({
-    data: {
-      userId: parent1User.id,
-      title: "Setoran Qira'ah Baru: Farhan Al-Fatih",
-      message: "Farhan Al-Fatih mendapatkan nilai 88 (Jayyid Jiddan) untuk Qira'ah Surah An-Nazi'at ayat 1-10",
-      type: "assessment",
-      isRead: false,
-      data: JSON.stringify({ studentId: student1.id, memorizationId: m3.id }),
-    },
-  });
-
-  await prisma.notification.create({
-    data: {
-      userId: parent2User.id,
-      title: "Pemberitahuan: Setoran Belum Lulus",
-      message: "Setoran Muhammad Zaki untuk Surah An-Naba' ayat 1-10 belum lulus. Ustadz meminta untuk mengulangi setoran.",
-      type: "warning",
-      isRead: false,
-      data: JSON.stringify({ studentId: student3.id, memorizationId: m6.id }),
-    },
-  });
-
-  console.log("Created notifications.");
-
-  // 12. Activity Logs
+  // 11. Activity Logs
   await prisma.activityLog.create({
     data: {
       userId: adminUser.id,
       action: "SEED",
       entity: "DATABASE",
-      details: "Initial database seed completed successfully.",
+      details: "Database seeding with 100 students completed successfully.",
     },
   });
 

@@ -107,7 +107,7 @@ export default function UstadzStudentDetailPage({ params }: { params: Promise<{ 
           <ArrowLeft className="w-4 h-4" /> Kembali ke Santri Binaan
         </Link>
         <Link
-          href={`/ustadz/memorizations/new?studentId=${student.id}`}
+          href={`/ustadz/add-memorization?studentId=${student.id}`}
           className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-sm font-medium shadow-sm transition-all"
         >
           <Plus className="w-4 h-4" /> Input Setoran Baru
