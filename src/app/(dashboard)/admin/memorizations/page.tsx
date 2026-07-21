@@ -174,11 +174,11 @@ export default function AdminMemorizationsPage() {
                         <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${getStatusBadge(m.status).variant === 'success' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400' : 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-400'}`}>
                           {getStatusBadge(m.status).label}
                         </span>
-                        {m.details[0]?.grade && (
-                          <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
-                            {m.details[0].score} ({m.details[0].grade})
-                          </span>
-                        )}
+                        {m.details[0]?.grade ? (
+                          <GradeBadge grade={m.details[0].grade} />
+                        ) : m.details[0]?.score !== null ? (
+                          <GradeBadge grade={determineGrade(m.details[0].score)} />
+                        ) : null}
                       </div>
                     </td>
                   </motion.tr>
