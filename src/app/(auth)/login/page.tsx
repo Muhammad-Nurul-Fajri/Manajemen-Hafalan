@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -22,9 +22,22 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const setAuth = useAuthStore((state: AuthState) => state.setAuth);
+  const clearAuth = useAuthStore((state: AuthState) => state.clearAuth);
   
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const error = searchParams.get("error");
+    if (error) {
+      clearAuth();
+      if (error === "SessionExpired") {
+        toast.error("Sesi Anda telah berakhir. Silakan masuk kembali.");
+      } else if (error === "Unauthorized") {
+        toast.error("Anda tidak memiliki akses ke halaman tersebut.");
+      }
+    }
+  }, [searchParams, clearAuth]);
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
