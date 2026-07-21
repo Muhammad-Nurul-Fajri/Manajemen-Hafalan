@@ -102,9 +102,8 @@ export default function AddMemorizationModal({ onAdded }: AddMemorizationModalPr
                     <SelectValue placeholder="Status" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="PENDING">Pending</SelectItem>
-                    <SelectItem value="COMPLETED">Completed</SelectItem>
-                    <SelectItem value="REJECTED">Rejected</SelectItem>
+                    <SelectItem value="PASSED">Lulus</SelectItem>
+                    <SelectItem value="NOT_PASSED">Mengulang</SelectItem>
                   </SelectContent>
                 </Select>
               )}
