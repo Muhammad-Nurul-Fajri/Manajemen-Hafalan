@@ -69,11 +69,11 @@ export default function AdminTeachersPage() {
 
   useEffect(() => { fetchTeachers(); }, [fetchTeachers]);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const handleSearch = useCallback(
-    debounce((value: string) => { setPage(1); fetchTeachers(value, 1); }, 400),
-    [fetchTeachers]
-  );
+// Search handler with debounce
+const handleSearch = debounce((value: string) => {
+  setPage(1);
+  fetchTeachers(value, 1);
+}, 400);
 
   const openAdd = () => {
     setEditTeacher(null);
