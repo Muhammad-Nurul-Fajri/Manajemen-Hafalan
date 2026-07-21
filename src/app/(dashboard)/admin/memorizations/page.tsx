@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { BookMarked, Search, Filter } from "lucide-react";
+import { BookMarked, Search, Filter, Edit, Trash2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { EmptyState } from "@/components/shared/empty-state";
 import { CardSkeleton } from "@/components/shared/loading-skeleton";
@@ -9,15 +9,20 @@ import toast from "react-hot-toast";
 import { debounce, formatDateShort, getMemorizationTypeLabel, getStatusBadge } from "@/lib/utils";
 import { determineGrade } from "@/utils/grade";
 import GradeBadge from "@/components/GradeBadge";
+import AddMemorizationModal from "@/components/AddMemorizationModal";
+import EditMemorizationModal from "@/components/EditMemorizationModal";
 
 interface Memorization {
   id: number;
+  studentId: number;
+  teacherId: number;
   type: string;
   date: string;
   status: string;
+  notes?: string;
   student: { fullName: string; nis: string; class: { name: string } | null };
   teacher: { fullName: string };
-  details: { surah: string; startVerse: number; endVerse: number; grade: string | null; score: number | null }[];
+  details: { id: number; surah: string; surahNumber: number; startVerse: number; endVerse: number; grade: string | null; score: number | null }[];
 }
 
 interface PaginationMeta {
@@ -34,6 +39,8 @@ export default function AdminMemorizationsPage() {
   const [filterType, setFilterType] = useState("");
   const [page, setPage] = useState(1);
   const [meta, setMeta] = useState<PaginationMeta>({ page: 1, limit: 10, total: 0, totalPages: 0 });
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const [selectedMemorization, setSelectedMemorization] = useState<Memorization | null>(null);
 
   const fetchMemorizations = useCallback(async (searchQuery = "", typeFilter = "", pageNum = 1) => {
     setIsLoading(true);
@@ -69,6 +76,29 @@ export default function AdminMemorizationsPage() {
     fetchMemorizations(search, val, 1);
   };
 
+  const handleDeleteClick = async (id: number) => {
+    if (!confirm("Apakah Anda yakin ingin menghapus data setoran ini?")) return;
+    try {
+      const res = await fetch(`/api/admin/memorizations?id=${id}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (data.success) {
+        toast.success("Setoran berhasil dihapus");
+        fetchMemorizations(search, filterType, page);
+      } else {
+        toast.error(data.message || "Gagal menghapus setoran");
+      }
+    } catch {
+      toast.error("Terjadi kesalahan");
+    }
+  };
+
+  const handleEditClick = (m: Memorization) => {
+    setSelectedMemorization(m);
+    setIsEditOpen(true);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -79,6 +109,9 @@ export default function AdminMemorizationsPage() {
           <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
             Pantau seluruh aktivitas setoran hafalan santri secara real-time.
           </p>
+        </div>
+        <div>
+          <AddMemorizationModal onAdded={() => fetchMemorizations(search, filterType, page)} />
         </div>
       </div>
 
@@ -135,6 +168,7 @@ export default function AdminMemorizationsPage() {
                   <th className="text-left font-semibold text-zinc-600 dark:text-zinc-400 px-6 py-4 hidden md:table-cell">Jenis</th>
                   <th className="text-left font-semibold text-zinc-600 dark:text-zinc-400 px-6 py-4 hidden lg:table-cell">Penguji</th>
                   <th className="text-center font-semibold text-zinc-600 dark:text-zinc-400 px-6 py-4">Nilai & Status</th>
+                  <th className="text-center font-semibold text-zinc-600 dark:text-zinc-400 px-6 py-4">Aksi</th>
                 </tr>
               </thead>
               <tbody>
@@ -181,6 +215,22 @@ export default function AdminMemorizationsPage() {
                         ) : null}
                       </div>
                     </td>
+                    <td className="px-6 py-4 text-center whitespace-nowrap">
+                      <div className="flex justify-center items-center gap-2">
+                        <button
+                          onClick={() => handleEditClick(m)}
+                          className="p-2 text-zinc-500 hover:text-emerald-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
+                        >
+                          <Edit className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => handleDeleteClick(m.id)}
+                          className="p-2 text-zinc-500 hover:text-rose-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </td>
                   </motion.tr>
                 ))}
               </tbody>
@@ -213,6 +263,16 @@ export default function AdminMemorizationsPage() {
           )}
         </div>
       )}
+
+      {selectedMemorization && (
+        <EditMemorizationModal
+          memorization={selectedMemorization}
+          open={isEditOpen}
+          onOpenChange={setIsEditOpen}
+          onUpdated={() => fetchMemorizations(search, filterType, page)}
+        />
+      )}
     </div>
   );
 }
+
