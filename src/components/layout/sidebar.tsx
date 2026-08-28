@@ -57,7 +57,7 @@ export function Sidebar() {
 
   const adminLinks = [
     { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
-    { name: "Manajemen Ustadz", href: "/admin/teachers", icon: Users },
+    { name: "Manajemen Ustadz dan Ustadzah", href: "/admin/teachers", icon: Users },
     { name: "Manajemen Santri", href: "/admin/students", icon: GraduationCap },
     { name: "Manajemen Wali", href: "/admin/parents", icon: UserCheck },
     { name: "Kelas & Kamar", href: "/admin/classes", icon: Building },
